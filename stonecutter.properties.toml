@@ -2,7 +2,7 @@
 mod.id = "showandtell"
 mod.name = "Show and Tell"
 mod.group = "com.github.nocturneteam.showandtell"
-mod.version = "0.1.0"
+mod.version = "0.2.0"
 
 deps.fabric_loader = "0.20.1"
 deps.fabric_permissions = "0.7.0"
