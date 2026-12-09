@@ -72,7 +72,9 @@ neoforge has a permission api built in. on fabric it needs [fabric-permissions-a
 
 ## versions
 
-fabric and neoforge, minecraft 26.1 to 26.3.
+fabric and neoforge, minecraft 26.1 to 26.4.
+
+on 26.4, traveler's backpack and fabric-permissions-api have no builds yet, so `[backpack]` skips them and fabric falls back to the default permissions. curios and sophisticated backpacks work once they update.
 
 ## building
 
@@ -84,7 +86,7 @@ built with [stonecutter](https://stonecutter.kikugie.dev/). gradle needs java 25
 
 jars end up in `versions/<minecraft>-<loader>/build/libs/`.
 
-dev run flags: `-Psnapshots` also builds the current snapshot (fabric only), `-Pcurios` adds curios to neoforge runs, `-Ptrinkets` adds trinkets updated to fabric runs, `-Pbackpacks` adds both backpack mods, and `-Pluckperms` adds luckperms (26.3 only).
+dev run flags: `-Pcurios` adds curios to neoforge runs, `-Ptrinkets` adds trinkets updated to fabric runs, `-Pbackpacks` adds both backpack mods (26.3 and older), and `-Pluckperms` adds luckperms (26.3 only).
 
 ## credits
 

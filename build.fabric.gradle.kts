@@ -51,9 +51,9 @@ dependencies {
 	fapi("fabric-message-api-v1", "fabric-rendering-v1", "fabric-command-api-v2")
 	// Optional: per-tag permissions through LuckPerms and co.
 	modCompileOnly("maven.modrinth:fabric-permissions-api:${sc.properties["deps.fabric_permissions"]}")
-	// Optional [backpack] support; absent on snapshot nodes
+	// Optional [backpack] support; absent on 26.4 until Traveler's updates
 	(findProperty("deps.travelers") as String?)?.let { modCompileOnly("maven.modrinth:travelersbackpack:$it") }
-	// Optional [accessories] support through Trinkets Updated; absent on snapshot nodes
+	// Optional [accessories] support through Trinkets Updated
 	(findProperty("deps.trinkets") as String?)?.let {
 		modCompileOnly("maven.modrinth:trinkets-updated:$it")
 		// `-Ptrinkets` adds it to dev runs; it needs the full Fabric API

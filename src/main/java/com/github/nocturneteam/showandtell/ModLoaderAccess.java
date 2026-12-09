@@ -45,7 +45,7 @@ public sealed interface ModLoaderAccess {
 	// Separate class so fabric-permissions-api only loads when it's installed
 	final class FabricPermissions {
 		static boolean check(net.minecraft.server.level.ServerPlayer player, String node, boolean opOnly) {
-			// No fabric-permissions-api build for the 26.4 snapshots yet
+			// fabric-permissions-api 0.7 still links against SharedSuggestionProvider, gone in 26.4
 			//? if >26.3 {
 			/*return !opOnly || TagPermissions.isOp(player);
 			*///?} else {

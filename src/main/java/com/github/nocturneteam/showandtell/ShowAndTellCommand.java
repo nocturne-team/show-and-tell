@@ -13,9 +13,19 @@ public final class ShowAndTellCommand {
 
 	public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
 		dispatcher.register(Commands.literal(ShowAndTellCommon.MOD_ID)
+			// 26.4 only takes serializable permission checks here, so the node check moves into executes
+			//? if >26.3 {
+			/*.requires(net.minecraft.server.permissions.PermissionProviderCheck.ALWAYS_PASS.cast())
+			*///?} else {
 			.requires(ShowAndTellCommand::canReload)
+			//?}
 			.then(Commands.literal("reload").executes(context -> {
 				CommandSourceStack source = context.getSource();
+				if (!canReload(source)) {
+					source.sendFailure(Component.translatableWithFallback("showandtell.command.reload.denied",
+						"You don't have permission to reload Show and Tell"));
+					return 0;
+				}
 				if (!ShowAndTellConfig.load(ModLoaderAccess.INSTANCE.configDir())) {
 					source.sendFailure(Component.translatableWithFallback("showandtell.command.reload.failed",
 						"Couldn't read config/showandtell.json, kept the previous settings (see the server log)"));

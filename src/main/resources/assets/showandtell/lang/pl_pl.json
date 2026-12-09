@@ -12,5 +12,6 @@
 	"showandtell.dimension.minecraft.the_end": "Kres",
 	"showandtell.command.reload.done": "Przeładowano konfigurację Show and Tell",
 	"showandtell.command.reload.failed": "Nie udało się odczytać config/showandtell.json, zostawiono poprzednie ustawienia (zobacz log serwera)",
+	"showandtell.command.reload.denied": "Nie masz uprawnień do przeładowania Show and Tell",
 	"showandtell.preview.hint": "Kliknij, aby otworzyć"
 }

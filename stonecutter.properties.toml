@@ -64,10 +64,19 @@ deps.sophisticated_core = "26.3-1.5.39.2487"
 # Dev runs only (-Pluckperms)
 deps.luckperms = "v5.5.87-neoforge"
 
-# Snapshot, only built with -Psnapshots
 ["26.4"]
-mod.mc_releases = ["26.4-snapshot-8"]
+mod.mc_releases = ["26.4"]
 
 [fabric."26.4"]
-mod.mc_compat = "*"
-deps.fabric_api = "0.166.2+26.4"
+mod.mc_compat = "~26.4"
+deps.fabric_api = "0.169.3+26.4"
+deps.trinkets = "4.3.1+26.4"
+
+[neoforge."26.4"]
+mod.mc_compat = "[26.4, 26.5)"
+deps.neo_loader = "26.4.0.2-beta"
+# No 26.4 builds of these yet: compiled against the 26.3 APIs, and only touched when the mod is loaded
+deps.curios = "17.0.2+26.3"
+deps.travelers = "HweAk11P" # 26.3-11.4.8
+deps.sophisticated = "26.3-3.26.26.2276"
+deps.sophisticated_core = "26.3-1.5.47.2527"

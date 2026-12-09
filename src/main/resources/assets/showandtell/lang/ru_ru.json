@@ -12,5 +12,6 @@
 	"showandtell.dimension.minecraft.the_end": "Край",
 	"showandtell.command.reload.done": "Конфигурация Show and Tell перезагружена",
 	"showandtell.command.reload.failed": "Не удалось прочитать config/showandtell.json, прежние настройки сохранены (см. лог сервера)",
+	"showandtell.command.reload.denied": "У вас нет прав на перезагрузку Show and Tell",
 	"showandtell.preview.hint": "Нажмите, чтобы открыть"
 }

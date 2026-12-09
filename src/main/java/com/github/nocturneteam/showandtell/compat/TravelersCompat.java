@@ -4,7 +4,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
 
 // Only loaded when Traveler's Backpack is installed; callers check first.
-// No Traveler's Backpack build for the 26.4 snapshots yet, so those get no-ops.
+// No Traveler's Backpack build for 26.4 yet, so it gets no-ops.
 final class TravelersCompat {
 	private TravelersCompat() {}
 

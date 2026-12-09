@@ -18,35 +18,31 @@ public final class TrinketsCompat {
 	public static Slots slots(ServerPlayer player) {
 		List<ItemStack> items = new ArrayList<>();
 		List<Identifier> icons = new ArrayList<>();
-		//? if <=26.3 {
 		if (ModLoaderAccess.INSTANCE.isModLoaded("trinkets")) Api.collect(player, items, icons);
-		//?}
 		return new Slots(items, icons);
 	}
 
-	//? if <=26.3 {
 	// Separate class so Trinkets types only load when the mod is there
 	private static final class Api {
 		static void collect(ServerPlayer player, List<ItemStack> items, List<Identifier> icons) {
-			var groups = eu.pb4.trinkets.api.TrinketsApi.getAttachment(player).getInventory();
+			var inventories = eu.pb4.trinkets.api.TrinketsApi.getAttachment(player).getInventories().values();
 			var groupOrder = eu.pb4.trinkets.api.TrinketsApi.getPlayerSlots(player);
-			groups.entrySet().stream()
-				.sorted(java.util.Comparator.comparingInt((java.util.Map.Entry<String, ?> e) -> {
-					var group = groupOrder.get(e.getKey());
+			inventories.stream()
+				.filter(inv -> !inv.slotType().isHidden())
+				.sorted(java.util.Comparator.comparingInt((eu.pb4.trinkets.api.TrinketInventory inv) -> {
+					var group = groupOrder.get(inv.slotType().group());
 					return group != null ? group.order() : Integer.MAX_VALUE;
-				}).thenComparing(java.util.Map.Entry::getKey))
-				.forEach(group -> group.getValue().values().stream()
-					.filter(inv -> !inv.slotType().isHidden())
-					.sorted(java.util.Comparator.comparingInt((eu.pb4.trinkets.api.TrinketInventory inv) -> inv.slotType().order())
-						.thenComparing(inv -> inv.slotType().name()))
-					.forEach(inv -> {
-						for (int i = 0; i < inv.getContainerSize(); i++) {
-							items.add(inv.getItem(i));
-							icons.add(inv.slotType().icon());
-						}
-					}));
+				})
+					.thenComparing(inv -> inv.slotType().group())
+					.thenComparingInt(inv -> inv.slotType().order())
+					.thenComparing(inv -> inv.slotType().name()))
+				.forEach(inv -> {
+					for (int i = 0; i < inv.getContainerSize(); i++) {
+						items.add(inv.getItem(i));
+						icons.add(inv.slotType().icon());
+					}
+				});
 		}
 	}
-	//?}
 }
 //?}

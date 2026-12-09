@@ -12,5 +12,6 @@
 	"showandtell.dimension.minecraft.the_end": "Ende",
 	"showandtell.command.reload.done": "Show-and-Tell-Konfiguration neu geladen",
 	"showandtell.command.reload.failed": "config/showandtell.json konnte nicht gelesen werden, die bisherigen Einstellungen bleiben (siehe Serverlog)",
+	"showandtell.command.reload.denied": "Du hast keine Berechtigung, Show and Tell neu zu laden",
 	"showandtell.preview.hint": "Klicken zum Öffnen"
 }
